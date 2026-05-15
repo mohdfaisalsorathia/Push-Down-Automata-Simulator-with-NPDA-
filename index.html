@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PDA Simulator</title>
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <h1>PDA Simulator</h1>
+
+    <!-- 🔹 DPDA / NPDA Toggle -->
+    <div class="mode-toggle" id="modeToggle">
+        <button class="toggle-btn active" data-mode="dpda">DPDA</button>
+        <button class="toggle-btn" data-mode="npda">NPDA</button>
+    </div>
+
+    <div class="container">
+
+        <!-- 🔹 INPUT PANEL -->
+        <div class="panel">
+            <h2>PDA Input</h2>
+
+            <label><strong>Load Example:</strong></label>
+            <select id="exampleSelect">
+                <option value="">-- Select Example --</option>
+            </select>
+
+            <label>States:</label>
+            <input type="text" id="states" placeholder="q0,q1,q2">
+
+            <label>Input Symbols:</label>
+            <input type="text" id="inputSymbols" placeholder="a,b">
+
+            <label>Stack Symbols:</label>
+            <input type="text" id="stackSymbols" placeholder="A,Z">
+
+            <label>Start State:</label>
+            <input type="text" id="startState" placeholder="q0">
+
+            <label>Accept States:</label>
+            <input type="text" id="acceptStates" placeholder="q2">
+
+            <label>Initial Stack Symbol:</label>
+            <input type="text" id="initialStack" placeholder="Z">
+
+            <label>Transitions:</label>
+            <textarea id="transitions" placeholder="q0,a,Z → q0,AZ"></textarea>
+
+            <label>Input String:</label>
+            <input type="text" id="inputString" placeholder="aaabbb">
+        </div>
+
+        <!-- 🔹 SIMULATION PANEL -->
+        <div class="panel">
+            <h2 id="simTitle">DPDA Simulation</h2>
+
+            <div class="mode-badge" id="modeBadge">
+                <span id="modeLabel">DPDA</span>
+            </div>
+
+            <p><strong>Step:</strong> <span id="stepCount">0</span></p>
+            <p><strong>Active Configurations:</strong> <span id="configCount">0</span> / <span id="totalConfigCount">0</span></p>
+            <p><strong>Accepted:</strong> <span id="acceptedConfigCount">0</span></p>
+
+            <!-- 📚 Visual Stack -->
+            <h3>📚 Stack Visualization</h3>
+            <div id="stackVisual" class="stack-visual-container">
+                <div class="stack-empty">No simulation running</div>
+            </div>
+                
+            <h3>Configurations 🌳</h3>
+            <div id="configurationsPanel" class="configurations-panel">
+                <!-- configurations will appear here -->
+            </div>
+
+            <h3>Result</h3>
+            <p id="result">-</p>
+        </div>
+
+    </div>
+
+    <!-- 🌳 COMPUTATION TREE (NPDA only) -->
+    <div id="computationTreeSection" class="tree-section" style="display: none;">
+        <div class="panel tree-panel">
+            <h2>🌳 Computation Tree</h2>
+            <p class="tree-subtitle">Showing all NPDA branching paths</p>
+            <div id="computationTree" class="computation-tree-container">
+                <p style="color: #999; text-align: center; padding: 20px;">Run a simulation to see the computation tree</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔹 CONTROLS (Sticky) -->
+    <div class="controls" id="controlsBar">
+        <button id="startBtn">Start</button>
+        <button id="nextBtn">Next Step</button>
+        <button id="resetBtn">Reset</button>
+        <button id="explainBtn" class="explain-btn" disabled>🤖 AI Explain</button>
+    </div>
+
+    <!-- 📈 TRANSITION DIAGRAM -->
+    <div id="transitionDiagramSection" class="diagram-section">
+        <div class="panel diagram-panel">
+            <h2>📈 Transition Diagram</h2>
+            <p class="diagram-subtitle">Visual representation of PDA states and transitions</p>
+            <div id="transitionDiagram" class="transition-diagram-container">
+                <p style="color: #999; text-align: center; padding: 20px;">Select an example or define a PDA to see its transition diagram</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🤖 AI Explanation Modal -->
+    <div id="explainModal" class="explain-modal-overlay">
+        <div class="explain-modal">
+            <div class="explain-modal-header">
+                <div class="explain-modal-title">
+                    <span class="explain-icon">🤖</span>
+                    <h2>AI Explanation</h2>
+                </div>
+                <button id="closeExplainBtn" class="explain-close-btn">&times;</button>
+            </div>
+            <div id="explainContent" class="explain-modal-body">
+                <!-- Explanation content rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
